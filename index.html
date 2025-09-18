@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Options Strategy Optimizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Options Strategy Optimizer</h1>
+            <p>Find optimal contract selections for multi-leg options strategies</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="ticker">Stock Ticker:</label>
+                    <input type="text" id="ticker" placeholder="e.g., AAPL" maxlength="10">
+                </div>
+
+                <div class="input-group">
+                    <label for="strategy">Options Strategy:</label>
+                    <select id="strategy">
+                        <option value="">Select a strategy</option>
+                        <option value="iron-condor">Iron Condor</option>
+                        <option value="iron-butterfly">Iron Butterfly</option>
+                        <option value="long-butterfly">Long Butterfly Spread</option>
+                        <option value="short-butterfly">Short Butterfly Spread</option>
+                        <option value="bull-call-spread">Bull Call Spread</option>
+                        <option value="bear-put-spread">Bear Put Spread</option>
+                        <option value="long-straddle">Long Straddle</option>
+                        <option value="short-straddle">Short Straddle</option>
+                        <option value="long-strangle">Long Strangle</option>
+                        <option value="short-strangle">Short Strangle</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="expiration">Days to Expiration:</label>
+                    <select id="expiration">
+                        <option value="7">1 Week</option>
+                        <option value="14">2 Weeks</option>
+                        <option value="30" selected>1 Month</option>
+                        <option value="60">2 Months</option>
+                        <option value="90">3 Months</option>
+                    </select>
+                </div>
+
+
+                <button id="optimize-btn" class="btn-primary">Optimize Strategy</button>
+            </div>
+
+            <div class="results-section" id="results" style="display: none;">
+                <div class="strategy-description" id="strategy-description"></div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Max Profit</h3>
+                        <span id="max-profit" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Max Loss</h3>
+                        <span id="max-loss" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Risk/Reward</h3>
+                        <span id="risk-reward" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Breakeven Points</h3>
+                        <span id="breakeven" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Current Stock Price</h3>
+                        <span id="current-price" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Probability of Profit</h3>
+                        <span id="win-probability" class="stat-value">-</span>
+                    </div>
+                </div>
+
+                <div class="contracts-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Optimal Contract Selection</h3>
+                        <button id="refresh-quotes-btn" class="btn-secondary" style="display: none;">🔄 Refresh Quotes</button>
+                    </div>
+                    <div id="contracts-list"></div>
+                </div>
+
+                <div class="chart-section">
+                    <h3>Profit/Loss Chart</h3>
+                    <canvas id="pl-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Optimizing strategy...</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check if proxy server is running
+        fetch('/api/test')
+            .then(response => response.json())
+            .then(data => {
+                console.log('✅ Proxy server detected:', data.message);
+            })
+            .catch(error => {
+                console.error('❌ PROXY SERVER NOT RUNNING!');
+                console.error('You are accessing the app through the wrong server.');
+                console.error('Please run: npm start');
+                console.error('Then access: http://localhost:3001');
+                alert('❌ Proxy server not running!\n\nPlease:\n1. Stop this server\n2. Run: npm start\n3. Access: http://localhost:3001');
+            });
+    </script>
+    <script src="js/config.js"></script>
+    <script src="js/alpaca-api.js"></script>
+    <script src="js/options-calculator.js"></script>
+    <script src="js/strategy-info.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
